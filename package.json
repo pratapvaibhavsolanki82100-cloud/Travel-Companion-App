@@ -10,6 +10,9 @@
     "concurrently": "^8.2.0"
   },
   "dependencies": {
-    "leaflet-routing-machine": "^3.2.12"
+    "@react-google-maps/api": "^2.20.8",
+    "leaflet": "^1.9.4",
+    "leaflet-routing-machine": "^3.2.12",
+    "react-leaflet": "^5.0.0"
   }
 }
