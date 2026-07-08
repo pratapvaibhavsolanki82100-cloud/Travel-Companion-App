@@ -106,11 +106,14 @@ export default function ChatBox({ userProfile, conversationHistory, onNewMessage
     setInput("");
     setLoading(true);
     try {
-      const response = await axios.post("/api/chat", {
-        message: trimmed,
-        userProfile,
-        conversationHistory,
-      });
+      const response = await axios.post(
+  "https://travel-companion-ai-backend.onrender.com/api/chat",
+  {
+    message: trimmed,
+    userProfile,
+    conversationHistory,
+  }
+);
       setMessages((prev) => [
         ...prev,
         { role: "assistant", content: response.data.reply },
