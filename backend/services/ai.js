@@ -79,7 +79,7 @@ async function getAIResponse(userMessage, userProfile, conversationHistory, weat
   const hasValidGeminiKey = geminiApiKey && geminiApiKey !== "your_gemini_api_key_here";
 
   if (hasValidGroqKey) {
-    const groqModel = process.env.GROQ_MODEL || "mixtral-8x7b-32768";
+    const groqModel = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
     const messages = [
       { role: "system", content: systemPrompt },
       ...conversationHistory.slice(-10).map((m) => ({
@@ -89,6 +89,7 @@ async function getAIResponse(userMessage, userProfile, conversationHistory, weat
       { role: "user", content: userMessage },
     ];
 
+    console.log("Groq Model:", groqModel);
     const response = await axios.post(
       "https://api.groq.com/openai/v1/chat/completions",
       {
